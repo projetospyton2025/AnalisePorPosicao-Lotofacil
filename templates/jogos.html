@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Gerar Jogos Lotofácil{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🎲 Gerador de Jogos - Padrão 3-3-3-3-3</h2>
+</div>
+
+<div class="info-box">
+    <h3>📋 Como Funciona</h3>
+    <p>Sistema gera jogos usando <strong>desdobramento matemático</strong>:</p>
+    <ul>
+        <li>5 blocos fixos: 01-05, 06-10, 11-15, 16-20, 21-25</li>
+        <li>3 dezenas de cada bloco (padrão 3-3-3-3-3)</li>
+        <li>Total de jogos possíveis: <strong>{{ "{:,}".format(total_jogos) }}</strong></li>
+    </ul>
+</div>
+
+<div class="form-group">
+    <label for="quantidade">Quantidade de jogos:</label>
+    <input type="number" id="quantidade" min="1" max="1000" value="10">
+    <button id="btn-gerar" class="btn btn-primary">Gerar Jogos</button>
+</div>
+
+<div id="jogos-resultado" class="jogos-container"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('btn-gerar').addEventListener('click', async () => {
+    const quantidade = document.getElementById('quantidade').value;
+    const container = document.getElementById('jogos-resultado');
+    const btn = event.target;
+    
+    btn.disabled = true;
+    btn.textContent = '⏳ Gerando...';
+    container.innerHTML = '<p class="loading">🔄 Gerando jogos...</p>';
+    
+    try {
+        const response = await fetch(`/api/gerar-jogos?limite=${quantidade}`);
+        const data = await response.json();
+        
+        let html = `<h3>✅ ${data.retornados} jogos gerados</h3>`;
+        
+        data.jogos.forEach(jogo => {
+            html += `
+                <div class="card-jogo">
+                    <h4>Jogo #${jogo.numero}</h4>
+                    <div class="jogo-visual">${jogo.visual}</div>
+                    <div class="dezenas">
+                        ${jogo.dezenas.map(d => `<span class="bola">${String(d).padStart(2, '0')}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    } catch (error) {
+        container.innerHTML = `<p class="error">❌ Erro: ${error.message}</p>`;
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gerar Jogos';
+    }
+});
+</script>
+{% endblock %}

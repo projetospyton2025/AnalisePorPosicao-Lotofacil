@@ -1,0 +1,333 @@
+/* Variáveis de cores oficiais da Lotofácil */
+:root {
+    --lf-100: #ffffff;
+    --lf-95:  #f8ecf8;
+    --lf-90:  #f1daf1;
+    --lf-85:  #eac7ea;
+    --lf-80:  #e3b5e3;
+    --lf-75:  #dda2dc;
+    --lf-70:  #d68fd5;
+    --lf-65:  #cf7dcd;
+    --lf-60:  #c86ac6;
+    --lf-55:  #c157bf;
+    --lf-50:  #ba45b8;
+    --lf-45:  #a83ea6;
+    --lf-40:  #953793;
+    --lf-35:  #823081;
+    --lf-30:  #70296f;
+    --lf-28:  #672666; /* PRINCIPAL */
+    --lf-25:  #5d225c;
+    --lf-20:  #4a1c4a;
+    --lf-15:  #381537;
+    --lf-10:  #250e25;
+    --lf-5:   #130712;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--lf-95) 0%, var(--lf-85) 100%);
+    color: var(--lf-15);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--lf-28);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--lf-90);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h2 {
+    color: var(--lf-28);
+    font-size: 2rem;
+}
+
+/* Botões */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--lf-28);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--lf-35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(103, 38, 102, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Cards de Resultado */
+.card-resultado {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card-resultado:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(103, 38, 102, 0.2);
+}
+
+.resultado-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--lf-90);
+}
+
+.resultado-header h3 {
+    color: var(--lf-28);
+    font-size: 1.5rem;
+}
+
+.data {
+    color: var(--lf-40);
+    font-weight: 600;
+}
+
+/* Dezenas */
+.dezenas-section {
+    margin: 1rem 0;
+}
+
+.dezenas-section h4 {
+    color: var(--lf-35);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.dezenas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bola {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--lf-28) 0%, var(--lf-35) 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(103, 38, 102, 0.3);
+}
+
+.dezenas-sorteio .bola {
+    background: linear-gradient(135deg, var(--lf-45) 0%, var(--lf-50) 100%);
+}
+
+/* Footer do Resultado */
+.resultado-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--lf-90);
+    font-size: 0.9rem;
+}
+
+.info-item {
+    color: var(--lf-35);
+}
+
+.badge-acumulado {
+    background: var(--lf-50);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Info Box */
+.info-box {
+    background: white;
+    border-left: 4px solid var(--lf-28);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.info-box h3 {
+    color: var(--lf-28);
+    margin-bottom: 1rem;
+}
+
+.info-box ul {
+    padding-left: 1.5rem;
+    line-height: 1.8;
+}
+
+/* Form */
+.form-group {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.form-group input {
+    padding: 0.8rem;
+    border: 2px solid var(--lf-85);
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 150px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--lf-28);
+}
+
+/* Cards de Jogo */
+.card-jogo {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card-jogo h4 {
+    color: var(--lf-28);
+    margin-bottom: 1rem;
+}
+
+.jogo-visual {
+    background: var(--lf-95);
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: var(--lf-28);
+    margin-bottom: 1rem;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 2rem;
+    color: var(--lf-40);
+    font-size: 1.2rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 12px;
+}
+
+/* Footer */
+footer {
+    background: var(--lf-28);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .resultado-header,
+    .resultado-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .form-group {
+        flex-direction: column;
+    }
+    
+    .form-group input {
+        width: 100%;
+    }
+}

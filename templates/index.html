@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Resultados Lotofácil{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📊 Todos os Resultados da Lotofácil</h2>
+    <button id="btn-atualizar" class="btn btn-primary">Atualizar Resultados</button>
+</div>
+
+<div id="loading" class="loading" style="display:none;">
+    <p>🔄 Carregando resultados...</p>
+</div>
+
+<div class="resultados-container">
+    {% if resultados %}
+        <p class="info">Total de concursos: <strong>{{ resultados|length }}</strong></p>
+        
+        {% for resultado in resultados %}
+        <div class="card-resultado">
+            <div class="resultado-header">
+                <h3>Concurso {{ resultado.numero }}</h3>
+                <span class="data">{{ resultado.data_apuracao }}</span>
+            </div>
+            
+            <div class="resultado-body">
+                <div class="dezenas-section">
+                    <h4>Ordem do Sorteio:</h4>
+                    <div class="dezenas dezenas-sorteio">
+                        {% for dezena in resultado.dezenas_ordem_sorteio %}
+                        <span class="bola">{{ dezena }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="dezenas-section">
+                    <h4>Ordem Crescente:</h4>
+                    <div class="dezenas dezenas-crescente">
+                        {% for dezena in resultado.dezenas_crescente %}
+                        <span class="bola">{{ dezena }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resultado-footer">
+                <span class="info-item">💰 Arrecadado: R$ {{ "%.2f"|format(resultado.valor_arrecadado) }}</span>
+                <span class="info-item">📍 {{ resultado.municipio_uf }}</span>
+                {% if resultado.acumulado %}
+                <span class="badge badge-acumulado">ACUMULOU</span>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>Nenhum resultado encontrado. Clique em "Atualizar Resultados" para buscar da API.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('btn-atualizar').addEventListener('click', async () => {
+    const btn = event.target;
+    const loading = document.getElementById('loading');
+    
+    btn.disabled = true;
+    btn.textContent = '⏳ Atualizando...';
+    loading.style.display = 'block';
+    
+    try {
+        const response = await fetch('/api/atualizar', { method: 'POST' });
+        const data = await response.json();
+        
+        alert(`✅ Atualização concluída!\n\nNovos registros: ${data.novos_inseridos}\nTotal: ${data.total_final}`);
+        location.reload();
+    } catch (error) {
+        alert('❌ Erro ao atualizar: ' + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Atualizar Resultados';
+        loading.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}
